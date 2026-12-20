@@ -2,12 +2,27 @@
 
 [ext_resource type="Script" uid="uid://btjjn1e6ntjdx" path="res://Scripts/player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://s4tedfyp1xjr" path="res://Scripts/camera_3d.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://bonukuqw0vnjh" path="res://Scripts/rider.gd" id="3_6t5aa"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kl638"]
 size = Vector3(0.3, 0.2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7g42v"]
 size = Vector3(0.3, 0.1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7g42v"]
+radius = 0.15
+height = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kl638"]
+radius = 0.15
+height = 0.6
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7g42v"]
+height = 0.636
+radius = 0.6
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6t5aa"]
 
 [node name="Player" type="Node3D" unique_id=278725054]
 
@@ -18,7 +33,20 @@ script = ExtResource("1_4flbx")
 shape = SubResource("BoxShape3D_kl638")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D/CollisionShape3D" unique_id=767102115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.048092, 0)
 mesh = SubResource("BoxMesh_7g42v")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CharacterBody3D/CollisionShape3D/MeshInstance3D" unique_id=1098946428]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.055979416, -0.31881618)
+light_color = Color(0, 1, 1, 1)
+light_energy = 16.0
+light_size = 1.07
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="CharacterBody3D/CollisionShape3D/MeshInstance3D" unique_id=1496141637]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.055979416, 0.37414622)
+light_color = Color(0, 1, 1, 1)
+light_energy = 16.0
+light_size = 1.07
 
 [node name="CameraYaw" type="Node3D" parent="CharacterBody3D" unique_id=1285252934]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.7, 0)
@@ -29,3 +57,29 @@ transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90
 spring_length = 4.0
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraYaw/SpringArm3D" unique_id=338731522]
+
+[node name="Rider" type="CharacterBody3D" parent="CharacterBody3D" unique_id=118816459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35806692, 0)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("3_6t5aa")
+jump_force = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/Rider" unique_id=442824885]
+shape = SubResource("CapsuleShape3D_7g42v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D/Rider/CollisionShape3D" unique_id=500142756]
+mesh = SubResource("CapsuleMesh_kl638")
+
+[node name="NameLabel" type="Label3D" parent="CharacterBody3D/Rider" unique_id=765016917]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.4419331, 0)
+text = "Name"
+
+[node name="AttackArea" type="Area3D" parent="CharacterBody3D" unique_id=855445233]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/AttackArea" unique_id=1669637650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2771467, 0)
+shape = SubResource("CylinderShape3D_7g42v")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="CharacterBody3D" unique_id=1591337735]
+replication_config = SubResource("SceneReplicationConfig_6t5aa")

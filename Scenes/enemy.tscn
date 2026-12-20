@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cwnf0b742ip7t"]
+
+[ext_resource type="Script" uid="uid://b6e33bpb5fq1p" path="res://Scripts/enemy.gd" id="1_hghv2"]
+[ext_resource type="Material" uid="uid://yxt6ah003aq0" path="res://Materials/green.tres" id="2_1f0kj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1f0kj"]
+radius = 0.15
+height = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_afpow"]
+material = ExtResource("2_1f0kj")
+radius = 0.15
+height = 0.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7g42v"]
+radius = 0.16
+height = 0.7
+
+[node name="Enemy" type="Node3D" unique_id=1060166711]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1860256376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35806692, 0)
+script = ExtResource("1_hghv2")
+max_health = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1175198509]
+shape = SubResource("CapsuleShape3D_1f0kj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D/CollisionShape3D" unique_id=112488035]
+mesh = SubResource("CapsuleMesh_afpow")
+
+[node name="HurtArea" type="Area3D" parent="CharacterBody3D" unique_id=1345169455]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/HurtArea" unique_id=414785466]
+shape = SubResource("CapsuleShape3D_7g42v")

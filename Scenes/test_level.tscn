@@ -1,23 +1,70 @@
 [gd_scene format=3 uid="uid://dgs6lfu2n2s00"]
 
-[ext_resource type="PackedScene" uid="uid://d1uqlf6aqq26s" path="res://Scenes/player.tscn" id="1_dtjkg"]
-[ext_resource type="Material" uid="uid://b0y3wt2oxefdn" path="res://Materials/green.tres" id="2_eglq2"]
+[ext_resource type="Script" uid="uid://b5i30ri2td6va" path="res://Scripts/test_level.gd" id="1_7w7ni"]
+[ext_resource type="Material" uid="uid://b0y3wt2oxefdn" path="res://Materials/grass.tres" id="2_eglq2"]
+[ext_resource type="PackedScene" uid="uid://cwnf0b742ip7t" path="res://Scenes/enemy.tscn" id="3_eglq2"]
+[ext_resource type="Script" uid="uid://dlcqji34q7hys" path="res://Scripts/multiplayer.gd" id="4_rsyfn"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_7g42v"]
 
 [node name="TestLevel" type="Node3D" unique_id=1222795536]
+script = ExtResource("1_7w7ni")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=527955720]
 camera_attributes = SubResource("CameraAttributesPractical_7g42v")
 
-[node name="Player" parent="WorldEnvironment" unique_id=278725054 instance=ExtResource("1_dtjkg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81458485, 0)
-
 [node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment" unique_id=2012009647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0034971237, 0, 0.0019102097)
+transform = Transform3D(1, 0, 0, 0, 0.94116336, 0.337952, 0, -0.337952, 0.94116336, -0.0034971237, 11.672653, 45.445976)
 use_collision = true
-size = Vector3(1, 0.1, 1)
+size = Vector3(10, 0.1, 100)
 material = ExtResource("2_eglq2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1782825379]
 transform = Transform3D(1, 0, 0, 0, 0.06076932, 0.9981519, 0, -0.9981519, 0.06076932, 0, 2.4002635, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="WorldEnvironment" unique_id=1077371238]
+transform = Transform3D(-1, 2.9613409e-08, -8.225441e-08, 0, 0.9408808, 0.3387379, 8.742278e-08, 0.3387379, -0.9408808, -0.0034971237, 11.520264, 139.28656)
+use_collision = true
+size = Vector3(10, 0.1, 100)
+material = ExtResource("2_eglq2")
+
+[node name="Enemy" parent="." unique_id=1060166711 instance=ExtResource("3_eglq2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5055323, -1.0713482, 9.383843)
+
+[node name="Enemy2" parent="." unique_id=935650806 instance=ExtResource("3_eglq2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.022542, 24.192015, 104.23702)
+
+[node name="Players" type="Node3D" parent="." unique_id=1304219890]
+script = ExtResource("4_rsyfn")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2004493704]
+_spawnable_scenes = PackedStringArray("uid://d1uqlf6aqq26s")
+spawn_path = NodePath("../Players")
+
+[node name="MultiplayerUI" type="CanvasLayer" parent="." unique_id=2048580783]
+
+[node name="MenuBox" type="VBoxContainer" parent="MultiplayerUI" unique_id=599175018]
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="MultiplayerUI/MenuBox" unique_id=1166946951]
+layout_mode = 2
+text = "Player"
+placeholder_text = "Player"
+
+[node name="IpInput" type="LineEdit" parent="MultiplayerUI/MenuBox" unique_id=1955347669]
+layout_mode = 2
+text = "127.0.0.1"
+placeholder_text = "Enter Host IP..."
+
+[node name="HostButton" type="Button" parent="MultiplayerUI/MenuBox" unique_id=2035496515]
+layout_mode = 2
+text = "Host"
+
+[node name="JoinButton" type="Button" parent="MultiplayerUI/MenuBox" unique_id=1207055351]
+layout_mode = 2
+text = "Join"
+
+[node name="StatusLabel" type="Label" parent="MultiplayerUI/MenuBox" unique_id=1188728797]
+layout_mode = 2
