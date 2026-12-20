@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d1uqlf6aqq26s"]
+
+[ext_resource type="Script" uid="uid://btjjn1e6ntjdx" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://s4tedfyp1xjr" path="res://Scripts/camera_3d.gd" id="2_cvnsp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kl638"]
+size = Vector3(0.3, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7g42v"]
+size = Vector3(0.3, 0.1, 1)
+
+[node name="Player" type="Node3D" unique_id=278725054]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=26138468]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1478392959]
+shape = SubResource("BoxShape3D_kl638")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D/CollisionShape3D" unique_id=767102115]
+mesh = SubResource("BoxMesh_7g42v")
+
+[node name="CameraYaw" type="Node3D" parent="CharacterBody3D" unique_id=1285252934]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.7, 0)
+script = ExtResource("2_cvnsp")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D/CameraYaw" unique_id=1829794438]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 0, 0)
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraYaw/SpringArm3D" unique_id=338731522]

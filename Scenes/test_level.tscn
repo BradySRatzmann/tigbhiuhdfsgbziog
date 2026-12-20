@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dgs6lfu2n2s00"]
+
+[ext_resource type="PackedScene" uid="uid://d1uqlf6aqq26s" path="res://Scenes/player.tscn" id="1_dtjkg"]
+[ext_resource type="Material" uid="uid://b0y3wt2oxefdn" path="res://Materials/green.tres" id="2_eglq2"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_7g42v"]
+
+[node name="TestLevel" type="Node3D" unique_id=1222795536]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=527955720]
+camera_attributes = SubResource("CameraAttributesPractical_7g42v")
+
+[node name="Player" parent="WorldEnvironment" unique_id=278725054 instance=ExtResource("1_dtjkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81458485, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment" unique_id=2012009647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0034971237, 0, 0.0019102097)
+use_collision = true
+size = Vector3(1, 0.1, 1)
+material = ExtResource("2_eglq2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1782825379]
+transform = Transform3D(1, 0, 0, 0, 0.06076932, 0.9981519, 0, -0.9981519, 0.06076932, 0, 2.4002635, 0)
